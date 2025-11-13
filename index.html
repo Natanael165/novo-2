@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Mental - Metodologia da Prática Docente</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background-color: rgba(255, 255, 255, 0.98);
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        h1 {
+            color: #1a2a6c;
+            margin-bottom: 12px;
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            color: #444;
+            font-size: 1.2rem;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+        
+        .mind-map {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+        
+        .main-topic {
+            background: linear-gradient(135deg, #1a2a6c, #2c3e8c);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 100%;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+            font-size: 1.6rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        
+        .topic {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            width: calc(50% - 25px);
+            min-width: 350px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+            transition: transform 0.4s, box-shadow 0.4s;
+            position: relative;
+            overflow: visible;
+        }
+        
+        .topic:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+        
+        .topic h2 {
+            color: #1a2a6c;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid;
+            font-size: 1.4rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        
+        .topic ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .topic li {
+            margin-bottom: 14px;
+            padding: 12px 12px 12px 24px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 6px;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            background-color: #f8f9fa;
+            border-left: 4px solid transparent;
+        }
+        
+        .topic li:hover {
+            background-color: #e9ecef;
+            border-left-color: #1a2a6c;
+            transform: translateX(5px);
+        }
+        
+        .topic li:before {
+            content: "•";
+            color: #b21f1f;
+            font-weight: bold;
+            font-size: 1.4rem;
+            position: absolute;
+            left: 10px;
+            top: 12px;
+        }
+        
+        .topic-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #fdbb2d, #f9a825);
+            color: #2c2c2c;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Cores para cada tópico */
+        .concepcoes {
+            border-left: 6px solid #1a2a6c;
+        }
+        
+        .desenvolvimento {
+            border-left: 6px solid #b21f1f;
+        }
+        
+        .planejamento {
+            border-left: 6px solid #fdbb2d;
+        }
+        
+        .metodologias {
+            border-left: 6px solid #2a9d8f;
+        }
+        
+        .avaliacao {
+            border-left: 6px solid #e76f51;
+        }
+        
+        .inclusiva {
+            border-left: 6px solid #9b5de5;
+        }
+        
+        .comunicacao {
+            border-left: 6px solid #00bbf9;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 25px;
+            color: white;
+            font-size: 1.05rem;
+            background-color: rgba(0, 0, 0, 0.25);
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+        
+        /* Tooltip Styles */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 450px;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: #ffffff;
+            text-align: left;
+            border-radius: 10px;
+            padding: 20px;
+            position: absolute;
+            z-index: 100;
+            bottom: 140%;
+            left: 50%;
+            margin-left: -225px;
+            opacity: 0;
+            transition: opacity 0.4s, transform 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            transform: translateY(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .tooltip .tooltiptext::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -8px;
+            border-width: 8px;
+            border-style: solid;
+            border-color: #34495e transparent transparent transparent;
+        }
+        
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .tooltip-title {
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #fdbb2d;
+            font-size: 1.2rem;
+            border-bottom: 2px solid #fdbb2d;
+            padding-bottom: 8px;
+        }
+        
+        .tooltip-section {
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 6px;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .tooltip-section strong {
+            color: #fdbb2d;
+            font-weight: 600;
+        }
+        
+        .question-section {
+            margin-top: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, #b21f1f, #c62828);
+            border-radius: 8px;
+            border-left: 4px solid #fdbb2d;
+        }
+        
+        .question-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fdbb2d;
+            font-size: 1.1rem;
+        }
+        
+        .question {
+            font-style: italic;
+            margin-bottom: 10px;
+            color: #ffffff;
+            line-height: 1.5;
+        }
+        
+        .answer {
+            color: #e0e0e0;
+            font-weight: 500;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 1100px) {
+            .topic {
+                width: calc(50% - 25px);
+            }
+            
+            .tooltip .tooltiptext {
+                width: 400px;
+                margin-left: -200px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .topic {
+                width: 100%;
+            }
+            
+            .tooltip .tooltiptext {
+                width: 320px;
+                margin-left: -160px;
+                font-size: 1rem;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .tooltip .tooltiptext {
+                width: 280px;
+                margin-left: -140px;
+                left: 50%;
+            }
+            
+            body {
+                padding: 15px;
+            }
+            
+            .topic {
+                min-width: unset;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>METODOLOGIA DA PRÁTICA DOCENTE</h1>
+            <p class="subtitle">Mapa Mental Interativo - Passe o mouse sobre os itens para ver explicações detalhadas</p>
+        </header>
+        
+        <div class="mind-map">
+            <div class="main-topic">CONHECIMENTOS DA METODOLOGIA DA PRÁTICA DOCENTE (para todos os cargos)</div>
+            
+            <!-- Concepções Pedagógicas -->
+            <div class="topic concepcoes">
+                <div class="topic-number">1</div>
+                <h2>Concepções Pedagógicas e Teorias Educacionais</h2>
+                <ul>
+                    <li class="tooltip">
+                        Principais correntes pedagógicas e suas influências na educação brasileira
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Correntes Pedagógicas</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Conjunto de teorias e abordagens que orientam a prática educativa, incluindo as correntes tradicional, escolanovista, tecnicista, progressista, histórico-crítica e sociointeracionista.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Fundamentar a prática docente, compreender diferentes abordagens educacionais, orientar escolhas metodológicas e refletir sobre os fins da educação.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2022) A corrente pedagógica que defende a educação como prática de liberdade e transformação social é:</div>
+                                <div class="answer"><strong>Resposta:</strong> A pedagogia progressista, especialmente na vertente crítico-social dos conteúdos.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Pensadores da educação e suas contribuições para a prática pedagógica contemporânea
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Pensadores da Educação</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Estudo de teóricos como Paulo Freire, John Dewey, Célestin Freinet, entre outros, e suas contribuições para a compreensão do processo educativo.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Ampliar o repertório teórico do professor, fundamentar práticas inovadoras e compreender a evolução do pensamento educacional.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2021) Paulo Freire propõe uma educação que:</div>
+                                <div class="answer"><strong>Resposta:</strong> Promova a conscientização e a autonomia dos educandos através do diálogo.</div>
+                            </div>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Desenvolvimento Humano -->
+            <div class="topic desenvolvimento">
+                <div class="topic-number">2</div>
+                <h2>Desenvolvimento Humano e Processos de Aprendizagem</h2>
+                <ul>
+                    <li class="tooltip">
+                        Teorias do desenvolvimento cognitivo, afetivo e psicossocial
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Teorias do Desenvolvimento</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Estudo das teorias de Piaget, Vygotsky, Wallon e Ausubel sobre como ocorre o desenvolvimento humano nos aspectos cognitivo, afetivo e social.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Compreender os processos de aprendizagem, adequar práticas pedagógicas às fases do desenvolvimento e promover aprendizagem significativa.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2023) Vygotsky destaca a importância:</div>
+                                <div class="answer"><strong>Resposta:</strong> Das interações sociais e da mediação no processo de desenvolvimento e aprendizagem.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Neurociência aplicada à educação: como o cérebro aprende
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Neurociência Educacional</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Campo de estudo que investiga os processos cerebrais envolvidos na aprendizagem e suas implicações para a prática pedagógica.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Fundamentar práticas pedagógicas baseadas em evidências científicas, compreender a plasticidade cerebral e otimizar processos de ensino.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2022) A neurociência demonstra que a aprendizagem é mais efetiva quando:</div>
+                                <div class="answer"><strong>Resposta:</strong> Há emoção positiva, significado e repetição espaçada dos conteúdos.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Estilos e ritmos de aprendizagem: individualização e personalização do ensino
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Estilos e Ritmos de Aprendizagem</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Reconhecimento de que cada estudante tem formas e tempos diferentes para aprender, requerendo abordagens pedagógicas diversificadas.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Promover equidade educacional, respeitar diferenças individuais e aumentar a eficácia do processo de ensino-aprendizagem.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2021) A diferenciação pedagógica considera principalmente:</div>
+                                <div class="answer"><strong>Resposta:</strong> Os diferentes ritmos, estilos e interesses de aprendizagem dos estudantes.</div>
+                            </div>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Planejamento -->
+            <div class="topic planejamento">
+                <div class="topic-number">3</div>
+                <h2>Planejamento e Organização do Trabalho Pedagógico</h2>
+                <ul>
+                    <li class="tooltip">
+                        Projeto Político-Pedagógico (PPP): construção coletiva, dimensões e implementação
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Projeto Político-Pedagógico</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Documento que define a identidade da escola, seus princípios, diretrizes e ações educativas, construído coletivamente pela comunidade escolar.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Orientar as ações da escola, garantir coerência no trabalho pedagógico e promover a gestão democrática e participativa.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2023) O PPP deve ser elaborado:</div>
+                                <div class="answer"><strong>Resposta:</strong> Coletivamente, com a participação de todos os segmentos da comunidade escolar.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Planejamento educacional em suas diferentes dimensões
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Planejamento Educacional</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Processo de organização do trabalho pedagógico em diferentes níveis temporal: anual, bimestral e de aulas.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Garantir sequência e progressão na aprendizagem, organizar o tempo escolar e assegurar o cumprimento dos objetivos educacionais.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2022) O planejamento de aula deve conter:</div>
+                                <div class="answer"><strong>Resposta:</strong> Objetivos de aprendizagem, conteúdos, metodologias, recursos e critérios de avaliação.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Função social e competências profissionais do professor
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Função Social do Professor</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Compreensão do papel do educador como mediador do conhecimento, formador de cidadãos e agente de transformação social.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Fundamentar a identidade profissional docente, orientar a prática pedagógica e promover reflexão sobre o papel social da educação.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2021) Entre as competências profissionais do professor está:</div>
+                                <div class="answer"><strong>Resposta:</strong> A capacidade de reflexão sobre a própria prática e a busca contínua de formação.</div>
+                            </div>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Metodologias Ativas -->
+            <div class="topic metodologias">
+                <div class="topic-number">4</div>
+                <h2>Metodologias Ativas e Estratégias de Ensino</h2>
+                <ul>
+                    <li class="tooltip">
+                        Metodologias para o desenvolvimento de competências e habilidades
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Metodologias Ativas</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Abordagens pedagógicas que colocam o estudante como protagonista do processo de aprendizagem, como aprendizagem baseada em projetos, problemas, investigação e casos.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Promover aprendizagem significativa, desenvolver autonomia, criatividade e capacidade de resolver problemas complexos.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2023) Na aprendizagem baseada em projetos, o estudante:</div>
+                                <div class="answer"><strong>Resposta:</strong> Desenvolve um produto ou solução para um problema real, integrando diferentes conhecimentos.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Interdisciplinaridade e transdisciplinaridade: concepções e práticas integradoras
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Inter e Transdisciplinaridade</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Abordagens que buscam integrar conhecimentos de diferentes áreas, rompendo com a fragmentação disciplinar tradicional.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Promover visão mais integral da realidade, desenvolver pensamento complexo e preparar para desafios contemporâneos que exigem múltiplos saberes.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2022) A interdisciplinaridade diferencia-se da multidisciplinaridade porque:</div>
+                                <div class="answer"><strong>Resposta:</strong> Estabelece diálogo e integração entre as disciplinas, criando novas compreensões.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Estratégias diversificadas de ensino e ensino híbrido
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Estratégias Diversificadas</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Uso de diferentes abordagens metodológicas como aulas expositivas dialogadas, trabalho colaborativo, gamificação e sala de aula invertida.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Atender diferentes estilos de aprendizagem, manter o engajamento dos estudantes e promover aprendizagem mais efetiva e contextualizada.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2021) O ensino híbrido combina:</div>
+                                <div class="answer"><strong>Resposta:</strong> Momentos presenciais e online, personalizando a aprendizagem e promovendo maior autonomia.</div>
+                            </div>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Avaliação -->
+            <div class="topic avaliacao">
+                <div class="topic-number">5</div>
+                <h2>Avaliação da Aprendizagem</h2>
+                <ul>
+                    <li class="tooltip">
+                        Concepções e funções da avaliação: diagnóstica, formativa e somativa
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Funções da Avaliação</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Diferentes finalidades do processo avaliativo: diagnóstico (conhecer pré-requisitos), formativa (acompanhar processo) e somativa (verificar resultados).</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Orientar o ensino, acompanhar o desenvolvimento dos estudantes e tomar decisões pedagógicas fundamentadas.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2023) A avaliação formativa tem como principal objetivo:</div>
+                                <div class="answer"><strong>Resposta:</strong> Regular o processo de ensino-aprendizagem, fornecendo feedback contínuo.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Instrumentos avaliativos e feedback construtivo
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Instrumentos Avaliativos</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Diversos recursos para avaliar aprendizagem, incluindo provas, portfólios, rubricas, observação, autoavaliação e avaliação por pares.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Coletar evidências de aprendizagem de forma diversificada, promover reflexão sobre o processo e fornecer feedback qualificado.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2022) O feedback construtivo deve ser:</div>
+                                <div class="answer"><strong>Resposta:</strong> Específico, descritivo, oportuno e focando tanto nos acertos quanto nas possibilidades de melhoria.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Recuperação de estudos e progressão da aprendizagem
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Recuperação e Progressão</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Processos para garantir que todos os estudantes tenham oportunidades de superar dificuldades e progredir em sua aprendizagem.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Promover equidade educacional, evitar a exclusão escolar e assegurar que as aprendizagens essenciais sejam consolidadas por todos.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2021) A recuperação de estudos deve ocorrer:</div>
+                                <div class="answer"><strong>Resposta:</strong> De forma contínua e paralela ao processo regular de ensino, com estratégias específicas.</div>
+                            </div>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Educação Inclusiva -->
+            <div class="topic inclusiva">
+                <div class="topic-number">6</div>
+                <h2>Educação Inclusiva e Diferenciação Pedagógica</h2>
+                <ul>
+                    <li class="tooltip">
+                        Princípios e práticas da educação inclusiva
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Educação Inclusiva</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Abordagem educacional que garante o acesso, participação e aprendizagem de todos os estudantes, respeitando e valorizando as diferenças.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Promover equidade educacional, combater discriminações e construir escola como espaço de acolhimento e desenvolvimento para todos.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2023) A educação inclusiva pressupõe:</div>
+                                <div class="answer"><strong>Resposta:</strong> Transformação dos sistemas de ensino para atender à diversidade de todos os estudantes.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Atendimento Educacional Especializado (AEE)
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">AEE</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Conjunto de recursos e serviços educacionais especializados oferecidos para complementar ou suplementar a formação de estudantes com deficiência, TGD ou altas habilidades.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Eliminar barreiras para a plena participação e aprendizagem, oferecendo apoios específicos conforme as necessidades individuais.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2022) O AEE ocorre preferencialmente:</div>
+                                <div class="answer"><strong>Resposta:</strong> Na sala de recursos multifuncionais da escola, em turno inverso ao da escolarização.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Estratégias de diferenciação pedagógica e Desenho Universal para Aprendizagem (DUA)
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Diferenciação e DUA</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Abordagens que buscam atender à diversidade através do planejamento de múltiplos meios de representação, ação/expressão e engajamento.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Promover acesso equitativo à aprendizagem, reduzir a necessidade de adaptações posteriores e beneficiar todos os estudantes.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2021) O Desenho Universal para Aprendizagem (DUA) propõe:</div>
+                                <div class="answer"><strong>Resposta:</strong> Múltiplas formas de representação, ação/expressão e engajamento para atender à diversidade de aprendizes.</div>
+                            </div>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Comunicação -->
+            <div class="topic comunicacao">
+                <div class="topic-number">7</div>
+                <h2>Comunicação e Interação no Processo Educativo</h2>
+                <ul>
+                    <li class="tooltip">
+                        Comunicação assertiva e escuta ativa no contexto escolar
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Comunicação e Escuta</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Habilidades de comunicação que envolvem expressão clara e respeitosa de ideias e sentimentos, combinada com atenção genuína ao que o outro diz.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Estabelecer relações de confiança, prevenir conflitos, promover entendimento mútuo e criar ambiente propício à aprendizagem.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2023) A escuta ativa envolve:</div>
+                                <div class="answer"><strong>Resposta:</strong> Atenção total ao interlocutor, compreensão de sua perspectiva e demonstração de interesse genuíno.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Mediação de conflitos e cultura de paz
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Mediação e Cultura de Paz</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Conjunto de estratégias para resolver conflitos de forma construtiva e promover relações baseadas no diálogo, respeito e cooperação.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Transformar conflitos em oportunidades de aprendizagem, desenvolver habilidades socioemocionais e construir ambiente escolar seguro e acolhedor.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2022) A mediação de conflitos na escola busca:</div>
+                                <div class="answer"><strong>Resposta:</strong> Encontrar soluções construtivas que atendam às necessidades de todas as partes envolvidas.</div>
+                            </div>
+                        </span>
+                    </li>
+                    <li class="tooltip">
+                        Relação professor-aluno como elemento central do processo de ensino-aprendizagem
+                        <span class="tooltiptext">
+                            <div class="tooltip-title">Relação Professor-Aluno</div>
+                            <div class="tooltip-section"><strong>O que é:</strong> Vínculo estabelecido entre educador e educando, baseado em confiança, respeito e compromisso com o desenvolvimento integral do estudante.</div>
+                            <div class="tooltip-section"><strong>Para que serve:</strong> Criar condições emocionais favoráveis à aprendizagem, promover engajamento e contribuir para a formação integral dos estudantes.</div>
+                            <div class="question-section">
+                                <div class="question-title">🎯 Questão FURB/SC</div>
+                                <div class="question">(FURB/2021) Uma relação pedagógica positiva caracteriza-se por:</div>
+                                <div class="answer"><strong>Resposta:</strong> Diálogo aberto, respeito mútuo, confiança e compromisso com o desenvolvimento do estudante.</div>
+                            </div>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Mapa Mental Interativo - Metodologia da Prática Docente</p>
+            <p style="margin-top: 10px; font-size: 0.95rem;">Passe o mouse sobre os itens para ver definições e questões de concursos</p>
+        </footer>
+    </div>
+
+    <script>
+        // Adicionando interatividade adicional
+        document.addEventListener('DOMContentLoaded', function() {
+            const tooltips = document.querySelectorAll('.tooltip');
+            
+            tooltips.forEach(tooltip => {
+                tooltip.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = '#e3f2fd';
+                    this.style.transition = 'background-color 0.3s ease';
+                });
+                
+                tooltip.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = '#f8f9fa';
+                });
+            });
+            
+            // Garantir que os tooltips não saiam da tela
+            function adjustTooltipPosition() {
+                if (window.innerWidth < 768) {
+                    const tooltipTexts = document.querySelectorAll('.tooltiptext');
+                    tooltipTexts.forEach(tooltip => {
+                        const rect = tooltip.getBoundingClientRect();
+                        if (rect.left < 10) {
+                            tooltip.style.left = '10px';
+                            tooltip.style.marginLeft = '0';
+                        }
+                        if (rect.right > window.innerWidth - 10) {
+                            tooltip.style.left = 'auto';
+                            tooltip.style.right = '10px';
+                            tooltip.style.marginLeft = '0';
+                        }
+                    });
+                }
+            }
+            
+            window.addEventListener('resize', adjustTooltipPosition);
+        });
+    </script>
+</body>
+</html>
